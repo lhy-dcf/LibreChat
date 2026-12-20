@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAtom } from 'jotai';
-import { Webhook } from 'lucide-react';
-import { Alert, Button, Chip, GithubIcon } from '@librechat/client';
+import { Plug, Webhook } from 'lucide-react';
+import { EmptyState, Alert, Button, Chip, GithubIcon } from '@librechat/client';
 import type { ComponentType, ReactNode } from 'react';
 import type { IntegrationDialog } from '~/components/Events/state';
 import {
@@ -317,11 +317,14 @@ export default function Integrations() {
   if (entries.length === 0) {
     return (
       <div className="flex flex-col gap-4">
-        {failed || (
-          <p className="text-text-secondary py-8 text-center text-sm">
-            {localize(loading ? 'com_ui_loading' : 'com_ui_integrations_empty')}
-          </p>
-        )}
+        {failed ||
+          (loading ? (
+            <p className="text-text-secondary py-8 text-center text-sm">
+              {localize('com_ui_loading')}
+            </p>
+          ) : (
+            <EmptyState icon={Plug} title={localize('com_ui_integrations_empty')} />
+          ))}
         {deliveries}
       </div>
     );

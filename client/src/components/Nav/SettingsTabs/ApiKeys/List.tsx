@@ -1,15 +1,14 @@
-import { Plus, KeyRound } from 'lucide-react';
-import { Button, Spinner } from '@librechat/client';
+import { KeyRound } from 'lucide-react';
+import { Button, Spinner, EmptyState } from '@librechat/client';
 import { useGetAgentApiKeysQuery } from 'librechat-data-provider/react-query';
 import { useLocalize } from '~/hooks';
 import Item from './Item';
 
 type ListProps = {
-  onCreate: () => void;
   headingId?: string;
 };
 
-export default function List({ onCreate, headingId }: ListProps) {
+export default function List({ headingId }: ListProps) {
   const localize = useLocalize();
   const { data, isLoading, isError, isFetching, refetch } = useGetAgentApiKeysQuery();
 
@@ -43,27 +42,11 @@ export default function List({ onCreate, headingId }: ListProps) {
 
   if (keys.length === 0) {
     return (
-      <div className="border-border-light flex min-w-0 flex-col items-center gap-3 rounded-xl border px-4 py-10 text-center sm:px-6 sm:py-12">
-        <span className="bg-surface-secondary text-text-secondary flex h-12 w-12 items-center justify-center rounded-full">
-          <KeyRound className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 space-y-1">
-          <h3 className="text-text-primary text-sm font-medium wrap-anywhere">
-            {localize('com_ui_api_keys_empty_title')}
-          </h3>
-          <p className="text-text-secondary mx-auto max-w-xs text-sm wrap-anywhere">
-            {localize('com_ui_api_keys_empty_text')}
-          </p>
-        </div>
-        <Button
-          size="sm"
-          className="mt-1 h-auto min-h-9 max-w-full text-center whitespace-normal"
-          onClick={onCreate}
-        >
-          <Plus className="size-theme-icon shrink-0" aria-hidden="true" />
-          <span className="py-1.5">{localize('com_ui_create_api_key')}</span>
-        </Button>
-      </div>
+      <EmptyState
+        icon={KeyRound}
+        title={localize('com_ui_api_keys_empty_title')}
+        description={localize('com_ui_api_keys_empty_text')}
+      />
     );
   }
 
